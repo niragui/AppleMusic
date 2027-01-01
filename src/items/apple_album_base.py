@@ -64,8 +64,8 @@ class AppleAlbumBase(AppleItem):
 
         self._track_count = attributes["trackCount"]
 
-        label = attributes["recordLabel"]
-        self._labels = label.split(" / ")
+        label = attributes.get("recordLabel", None)
+        self._labels = label.split(" / ") if label else []
 
         artwork = attributes["artwork"]
         self._artwork = ArtWork(artwork)
