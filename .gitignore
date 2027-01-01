@@ -172,3 +172,7 @@ cython_debug/
 
 # Saved session tokens
 token.json
+
+# Local report code
+/src/daily_charts/
+/src/html_formats/
