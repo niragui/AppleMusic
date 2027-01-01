@@ -1,7 +1,8 @@
 from ..session.applesession import AppleSession
 from ..session.exceptions import ConnectionError
 
-from .constants import BASE_PLAYLIST, BASE_NAME
+BASE_PLAYLIST = "https://music.apple.com/us/playlist/"
+BASE_NAME = "Top 100: "
 
 LIMIT_FIELD = "LIMIT_HERE"
 OFFSET_FIELD = "OFFSET_HERE"
