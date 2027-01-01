@@ -3,6 +3,7 @@ import pytest
 import datetime
 
 from src.items.apple_album import AppleAlbum
+from src.items.apple_album_base import AppleAlbumBase
 from src.session.applesession import AppleSession
 
 from src.common.exceptions import InvalidID
@@ -64,3 +65,26 @@ def test_real_album_duration(valid_album):
 
     assert test_duration > real_duration_min
     assert test_duration < real_duration_max
+
+
+@pytest.mark.parametrize("label, expected", [
+    ({}, []),
+    ({"recordLabel": "Label A / Label B"}, ["Label A", "Label B"]),
+])
+def test_album_labels(label, expected):
+    attributes = {
+        "name": "Album",
+        "artistName": "Artist",
+        "isSingle": False,
+        "isCompilation": False,
+        "isComplete": True,
+        "trackCount": 1,
+        "artwork": {"url": "https://example.com/{w}x{h}.jpg", "width": 100, "height": 100},
+        "genreNames": ["Pop"],
+        "releaseDate": "2022-10-21",
+        **label,
+    }
+    album = AppleAlbumBase("1", session=object())
+    album.set_data({"attributes": attributes})
+
+    assert album._labels == expected
