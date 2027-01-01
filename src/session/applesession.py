@@ -18,9 +18,9 @@ BASIC_HEADER["Accept"] = "*/*"
 BASIC_HEADER["Origin"] = "https://music.apple.com"
 
 APPLE_BASIC_LINK = "https://music.apple.com/us/browse/top-charts/"
-APPLE_TOKEN_LINK = "https://music.apple.com/assets/index-82896190.js"
+APPLE_TOKEN_LINK = "https://music.apple.com/assets/index~CWTSFbAeD8.js"
 
-TOKEN_ID = "const Su=\""
+TOKEN_ID = ",Ga=\""
 
 MAX_ATTEMPTS = 5
 
